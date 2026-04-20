@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caso Práctico — Clase 8 | Pensamiento crítico</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{
+  --azul:#0F2747;--azul2:#1a3a6b;--dorado:#C9A34E;--dorado2:#e0c06a;
+  --marfil:#F7F2E8;--gris:#4B5563;--gris2:#6B7280;--fondo:#f5f1eb;
+  --card:#ffffff;--verde:#2D6A4F;--rojo:#C0392B;--naranja:#C97D2E;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Montserrat',sans-serif;background:var(--fondo);color:var(--gris);min-height:100vh;font-size:16px;line-height:1.75;}
+
+.header{background:var(--azul);position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(15,39,71,.3);}
+.header-inner{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:14px 24px;}
+.h-logo{height:38px;width:auto;background:#fff;border-radius:6px;padding:4px 8px;}
+.h-info{flex:1;}
+.h-tag{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--dorado);font-weight:700;margin-bottom:2px;}
+.h-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--marfil);line-height:1.2;}
+.h-badge{background:rgba(201,163,78,.15);border:1px solid rgba(201,163,78,.4);color:var(--dorado);font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:6px 16px;border-radius:100px;white-space:nowrap;}
+.gold-bar{height:3px;background:linear-gradient(90deg,var(--dorado),var(--dorado2),var(--dorado));width:100%;}
+
+.main{max-width:860px;margin:0 auto;padding:32px 20px 60px;}
+
+.intro-card{background:var(--azul);border-radius:14px;padding:28px 32px;margin-bottom:28px;position:relative;overflow:hidden;}
+.intro-card::after{content:'';position:absolute;top:-30px;right:-30px;width:180px;height:180px;border-radius:50%;background:rgba(201,163,78,.06);}
+.intro-tag{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--dorado);font-weight:700;margin-bottom:10px;}
+.intro-title{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,4.5vw,36px);font-weight:700;color:var(--marfil);line-height:1.25;margin-bottom:12px;}
+.intro-title span{color:var(--dorado);}
+.intro-desc{font-size:15.5px;line-height:1.75;color:rgba(247,242,232,.82);}
+
+.section-lbl{display:flex;align-items:center;gap:12px;margin-bottom:16px;margin-top:32px;}
+.section-lbl .line{flex:1;height:1px;background:rgba(201,163,78,.25);}
+.section-lbl span{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--dorado);font-weight:700;white-space:nowrap;}
+
+.caso-card{background:var(--card);border-radius:12px;border:1px solid rgba(201,163,78,.15);padding:24px 26px;margin-bottom:16px;}
+.caso-sit-box{background:var(--azul);border-radius:10px;padding:20px 22px;margin-bottom:18px;}
+.caso-sit-tag{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--dorado);font-weight:700;margin-bottom:8px;}
+.caso-sit-text{font-size:15px;color:rgba(247,242,232,.85);line-height:1.75;}
+.caso-pregunta{background:rgba(201,163,78,.06);border-left:3px solid var(--dorado);border-radius:6px;padding:16px 20px;font-size:15px;color:var(--azul);line-height:1.7;margin-bottom:18px;}
+.caso-pregunta strong{color:var(--dorado);}
+
+.resp-textarea{width:100%;border:1.5px solid rgba(201,163,78,.25);border-radius:8px;padding:14px 18px;font-family:'Montserrat',sans-serif;font-size:15px;color:var(--azul);background:#faf8f4;resize:vertical;min-height:140px;transition:border-color .2s,box-shadow .2s;line-height:1.65;}
+.resp-textarea:focus{outline:none;border-color:var(--dorado);box-shadow:0 0 0 3px rgba(201,163,78,.12);}
+.resp-textarea::placeholder{color:rgba(75,85,99,.4);}
+
+.counters{display:flex;gap:16px;margin-top:8px;flex-wrap:wrap;}
+.cnt{font-size:13px;color:var(--gris2);}
+.cnt b{font-weight:700;}
+.cnt.ok b{color:var(--verde);}
+.cnt.warn b{color:var(--naranja);}
+.cnt.bad b{color:var(--rojo);}
+
+.btn-row{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;}
+.btn-evaluar{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--dorado);color:var(--azul);font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:14px 24px;border-radius:10px;border:none;cursor:pointer;transition:all .25s;box-shadow:0 4px 20px rgba(201,163,78,.35);}
+.btn-evaluar:hover{background:var(--dorado2);transform:translateY(-2px);}
+.btn-evaluar:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.btn-limpiar{background:transparent;border:1.5px solid rgba(201,163,78,.3);color:var(--gris);font-family:'Montserrat',sans-serif;font-size:14px;font-weight:600;padding:14px 20px;border-radius:10px;cursor:pointer;transition:all .2s;}
+.btn-limpiar:hover{border-color:var(--dorado);color:var(--azul);}
+
+.resultado{display:none;margin-top:28px;}
+.resultado.show{display:block;}
+.res-header{background:var(--azul);border-radius:12px 12px 0 0;padding:24px 26px;text-align:center;}
+.res-score-circle{width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:28px;font-weight:700;color:#fff;border:3px solid rgba(255,255,255,.2);}
+.res-nivel{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--dorado);font-weight:700;}
+.res-body{background:var(--card);border:1px solid rgba(201,163,78,.15);border-top:none;border-radius:0 0 12px 12px;padding:24px 26px;}
+.res-criterio{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(201,163,78,.1);}
+.res-criterio:last-child{border-bottom:none;}
+.res-criterio-icon{font-size:20px;margin-top:2px;}
+.res-criterio-text{flex:1;font-size:14px;line-height:1.65;color:var(--gris);}
+.res-criterio-text strong{color:var(--azul);}
+.res-msg{background:rgba(201,163,78,.06);border-left:3px solid var(--dorado);border-radius:6px;padding:14px 18px;font-size:14.5px;color:var(--gris);line-height:1.7;margin-top:16px;}
+
+.btn-cert{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--azul);color:var(--dorado);font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:14px 28px;border-radius:10px;border:2px solid var(--dorado);cursor:pointer;width:100%;margin-top:20px;transition:all .25s;}
+.btn-cert:hover{background:var(--dorado);color:var(--azul);}
+
+@media(max-width:600px){
+  body{font-size:15px;}
+  .header-inner{padding:12px 16px;gap:12px;}
+  .h-badge{display:none;}
+  .main{padding:20px 14px 50px;}
+  .intro-card,.caso-card{padding:18px 16px;}
+  .btn-row{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <img class="h-logo" id="hLogo" src="" alt="Extraordinarios">
+    <div class="h-info">
+      <div class="h-tag">Nivel 1 · Fundamentos Personales · Clase 8</div>
+      <div class="h-title">Pensamiento crítico</div>
+    </div>
+    <div class="h-badge">Caso Práctico</div>
+  </div>
+  <div class="gold-bar"></div>
+</div>
+
+<div class="main">
+
+  <div class="intro-card">
+    <div class="intro-tag">Evaluación con punteo · 2 puntos</div>
+    <h1 class="intro-title">Caso práctico: <span>impulso, verificación y criterio</span></h1>
+    <p class="intro-desc">Lee la situación con atención y responde en 4–6 líneas. Tu respuesta debe incluir los tres elementos que se piden. Al finalizar podrás evaluar tu respuesta y descargar un certificado de participación.</p>
+  </div>
+
+  <div class="section-lbl"><div class="line"></div><span>Situación</span><div class="line"></div></div>
+
+  <div class="caso-card">
+    <div class="caso-sit-box">
+      <div class="caso-sit-tag">Situación</div>
+      <div class="caso-sit-text">Te llega una captura o mensaje que te provoca enojo inmediato. Sientes ganas de responder, compartirlo o tomar partido rápido, aunque todavía no tienes todo el contexto.</div>
+    </div>
+
+    <div class="caso-pregunta">
+      <strong>Pregunta:</strong> En 4–6 líneas, explica:<br>
+      • qué sería reaccionar por impulso,<br>
+      • qué preguntas o verificaciones deberías hacer,<br>
+      • y qué decisión más crítica y responsable podrías tomar antes de actuar.
+    </div>
+
+    <textarea class="resp-textarea" id="respuesta" placeholder="Escribe tu respuesta aquí (4–6 líneas)..." oninput="contarTexto()"></textarea>
+
+    <div class="counters">
+      <div class="cnt" id="cntW">Palabras: <b id="wNum">0</b></div>
+      <div class="cnt" id="cntL">Líneas: <b id="lNum">0</b></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-evaluar" id="btnEval" onclick="evaluar()" disabled>🏅 Evaluar mi respuesta</button>
+      <button class="btn-limpiar" onclick="limpiar()">🔄 Limpiar</button>
+    </div>
+  </div>
+
+  <!-- RESULTADO -->
+  <div class="resultado" id="resultado">
+    <div class="res-header">
+      <div class="res-score-circle" id="resCircle">0/5</div>
+      <div class="res-nivel" id="resNivel">—</div>
+    </div>
+    <div class="res-body">
+      <div id="resCriterios"></div>
+      <div class="res-msg" id="resMsg"></div>
+      <button class="btn-cert" id="btnCert" onclick="descargarCert()">🎓 Descargar mi certificado</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══ CERTIFICADO OCULTO ═══ -->
+<div id="certCaptura" style="position:fixed;top:0;left:0;width:1000px;visibility:hidden;pointer-events:none;z-index:-9999;font-family:'Montserrat',sans-serif;">
+  <div style="background:linear-gradient(135deg,#0F2747 0%,#071b36 100%);padding:10px;">
+    <div style="border:3px solid #C9A34E;padding:6px;">
+      <div style="border:1px solid rgba(201,163,78,0.4);padding:0;background:white;">
+
+        <!-- Header azul -->
+        <div style="background:linear-gradient(135deg,#0F2747,#1a3a6b,#0F2747);padding:40px 60px 30px;text-align:center;position:relative;overflow:hidden;">
+          <div style="position:absolute;top:-60px;left:-60px;width:200px;height:200px;border-radius:50%;background:rgba(201,163,78,0.08);"></div>
+          <div style="position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:rgba(201,163,78,0.06);"></div>
+          <div style="position:relative;z-index:1;">
+            <div style="display:inline-block;border:1.5px solid rgba(201,163,78,0.5);border-radius:100px;padding:6px 24px;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#C9A34E;font-weight:700;margin-bottom:14px;">Curso de Liderazgo</div>
+            <div style="font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#C9A34E;font-weight:700;margin-bottom:10px;">Certificado de Participación</div>
+            <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:36px;font-weight:700;color:#F7F2E8;margin-bottom:6px;">Pensamiento crítico</div>
+            <div style="font-size:14px;color:rgba(247,242,232,0.6);">Clase 8 · Caso Práctico</div>
+          </div>
+        </div>
+
+        <!-- Trofeo -->
+        <div style="text-align:center;margin-top:-28px;position:relative;z-index:2;">
+          <div style="display:inline-block;width:56px;height:56px;background:linear-gradient(135deg,#C9A34E,#8a7040);border-radius:50%;border:4px solid white;box-shadow:0 4px 18px rgba(201,163,78,0.5);line-height:50px;font-size:26px;">🏆</div>
+        </div>
+
+        <!-- Cuerpo -->
+        <div style="padding:28px 60px 30px;text-align:center;font-family:'Montserrat',sans-serif;">
+          <p style="color:#7a9aaa;font-size:11px;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;">Este certificado se otorga a</p>
+          <div id="certNombre" style="font-family:'Cormorant Garamond',Georgia,serif;font-size:42px;font-weight:700;color:#0F2747;padding:4px 0 8px;margin-bottom:6px;">Estudiante</div>
+          <div style="width:80px;height:3px;background:linear-gradient(90deg,#C9A34E,#e0c06a);margin:0 auto 20px;border-radius:2px;"></div>
+          <p style="color:#4B5563;font-size:14px;line-height:1.8;max-width:600px;margin:0 auto 24px;">
+            por haber completado satisfactoriamente la <strong style="color:#0F2747;">Clase 8</strong> del curso de
+            <strong style="color:#0F2747;">Liderazgo Extraordinarios</strong>, demostrando comprensión y aplicación
+            del pensamiento crítico como herramienta para mirar mejor, verificar y decidir con criterio.
+          </p>
+          <div style="background:#F7F2E8;border:1.5px solid rgba(201,163,78,0.2);border-radius:10px;padding:18px 30px;display:inline-block;margin-bottom:20px;min-width:200px;">
+            <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#6B7280;margin-bottom:4px;">Puntaje obtenido</div>
+            <div id="certScore" style="font-family:'Cormorant Garamond',Georgia,serif;font-size:36px;font-weight:700;color:#0F2747;">0/5</div>
+            <div id="certNivel" style="font-size:13px;color:#C9A34E;font-weight:600;margin-top:2px;">—</div>
+          </div>
+          <div id="certFecha" style="font-size:14px;color:#6B7280;margin-top:16px;"></div>
+        </div>
+
+        <!-- Footer con firma, sello y código -->
+        <div style="border-top:2px dashed rgba(201,163,78,0.25);padding:24px 60px;display:flex;justify-content:space-between;align-items:center;background:#F7F2E8;">
+          <div style="text-align:center;flex:1;">
+            <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;font-style:italic;color:#C9A34E;margin-bottom:4px;">E. Montano</div>
+            <div style="width:140px;height:1px;background:#0F2747;margin:0 auto 6px;"></div>
+            <div style="font-size:12px;font-weight:700;color:#0F2747;text-transform:uppercase;letter-spacing:1px;">Ing. Eduardo Montano</div>
+            <div style="font-size:11px;color:#6B7280;text-transform:uppercase;letter-spacing:1px;">Director General</div>
+          </div>
+          <div style="text-align:center;flex:0.8;">
+            <div style="width:64px;height:64px;margin:0 auto;border:3px solid #C9A34E;border-radius:50%;display:flex;align-items:center;justify-content:center;">
+              <div style="width:52px;height:52px;border:1.5px solid rgba(201,163,78,0.4);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+                <div style="font-size:8px;font-weight:800;color:#0F2747;text-transform:uppercase;letter-spacing:1px;">Liderazgo</div>
+              </div>
+            </div>
+            <div style="font-size:11px;color:#6B7280;margin-top:6px;">Sello Oficial</div>
+          </div>
+          <div style="text-align:center;flex:1;">
+            <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#6B7280;margin-bottom:6px;">Código de Verificación</div>
+            <div id="certCodigo" style="display:inline-block;border:1.5px solid #0F2747;border-radius:6px;padding:4px 14px;font-size:13px;font-weight:700;color:#0F2747;letter-spacing:1px;">ESC-L1C8-XXX</div>
+            <div style="font-size:11px;color:#6B7280;margin-top:4px;">Liderazgo · Clase 8</div>
+          </div>
+        </div>
+
+        <!-- Franja inferior -->
+        <div style="background:linear-gradient(90deg,#0F2747,#C9A34E);height:6px;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// LOGO: pega aquí el mismo string LOGO_B64 que usaste en Clase 7.
+// (Búscalo en tu HTML de Clase 7 — es la línea que empieza con:
+//  var LOGO_B64='/9j/4AAQSkZJRg...' )
+// ═══════════════════════════════════════════════════════════════
+var LOGO_B64='';
+if(LOGO_B64){
+  document.getElementById('hLogo').src='data:image/jpeg;base64,'+LOGO_B64;
+}else{
+  document.getElementById('hLogo').style.display='none';
+}
+
+var _puntajeGlobal=0, _nivelGlobal='';
+
+function contarTexto(){
+  var t=document.getElementById('respuesta').value.trim();
+  var w=t?t.split(/\s+/).length:0;
+  var l=t?t.split(/\n/).filter(function(x){return x.trim().length>0;}).length:0;
+  var wEl=document.getElementById('wNum'); wEl.textContent=w;
+  var lEl=document.getElementById('lNum'); lEl.textContent=l;
+  var cW=document.getElementById('cntW');
+  var cL=document.getElementById('cntL');
+  cW.className='cnt'+(w>=20?' ok':w>=10?' warn':' bad');
+  cL.className='cnt'+(l>=4&&l<=6?' ok':l>=2?' warn':' bad');
+  document.getElementById('btnEval').disabled=w<15;
+}
+
+function evaluar(){
+  var t=document.getElementById('respuesta').value.trim().toLowerCase();
+  var w=t.split(/\s+/).length;
+  var l=t.split(/\n/).filter(function(x){return x.trim().length>0;}).length;
+  var score=0; var criterios=[];
+
+  // Criterio 1: Reacción por impulso identificada
+  var impulsoWords=['impulso','impulsivo','impulsiva','reacci\u00f3n r\u00e1pida','reaccion rapida','reaccionar r\u00e1pido','reaccionar rapido','responder r\u00e1pido','responder rapido','sin pensar','sin revisar','sin verificar','sin contexto','compartir','reenviar','reenvi','enojarme','enojo inmediato','tomar partido','opinar sin','soltar','explotar','contestar al toque','contestar de inmediato','responder al toque','de inmediato','en caliente','dejarme llevar','creerlo sin','creer lo primero','juzgar r\u00e1pido','juzgar rapido','presumir','asumir sin','dar por hecho','actuar sin pensar'];
+  var hasImpulso=impulsoWords.some(function(p){return t.indexOf(p)!==-1;});
+  if(hasImpulso){score++;criterios.push({icon:'\u2705',text:'<strong>Impulso identificado:</strong> Reconociste con claridad qu\u00e9 ser\u00eda reaccionar por impulso. Nombrar el impulso es el primer paso para no dejarse arrastrar por \u00e9l.'});}
+  else{criterios.push({icon:'\u26a0\ufe0f',text:'<strong>Impulso no identificado:</strong> No se detect\u00f3 con claridad qu\u00e9 ser\u00eda reaccionar por impulso. Piensa: responder en caliente, reenviar sin verificar, opinar sin contexto, compartir sin pensar.'});}
+
+  // Criterio 2: Preguntas o verificaciones concretas
+  var verificarWords=['verificar','verifico','verificaci\u00f3n','verificacion','comprobar','confirmar','revisar','revise','contexto','contextualizar','buscar m\u00e1s','buscar mas','qu\u00e9 falta','que falta','qu\u00e9 no estoy viendo','que no estoy viendo','preguntar','pregunta','preguntarme','d\u00f3nde viene','donde viene','qui\u00e9n lo dijo','quien lo dijo','c\u00f3mo lo sabe','como lo sabe','fuente','de d\u00f3nde','de donde','investigar','indagar','otra versi\u00f3n','otra version','otro \u00e1ngulo','otro angulo','otro lado','la otra parte','hablar con','consultar','hechos','datos','evidencia','completa','est\u00e1 completo','esta completo','qu\u00e9 intenci\u00f3n','que intencion','mirar mejor','mpvd','mira','pausa'];
+  var hasVerificar=verificarWords.some(function(p){return t.indexOf(p)!==-1;});
+  if(hasVerificar){score++;criterios.push({icon:'\u2705',text:'<strong>Verificaci\u00f3n propuesta:</strong> Planteaste preguntas o pasos de verificaci\u00f3n antes de actuar. Eso es justo lo que hace MPVD: mirar mejor, preguntar, verificar y despu\u00e9s decidir.'});}
+  else{criterios.push({icon:'\u26a0\ufe0f',text:'<strong>Verificaci\u00f3n no clara:</strong> No se detectaron preguntas ni verificaciones concretas. Piensa: \u00bfqui\u00e9n lo dijo?, \u00bfc\u00f3mo lo sabe?, \u00bfqu\u00e9 parte falta?, \u00bfqu\u00e9 contexto no estoy viendo?'});}
+
+  // Criterio 3: Decisión crítica y responsable
+  var decisionWords=['decisi\u00f3n','decision','decidir','decido','decidir\u00e9','decidire','no responder','no reaccionar','no compartir','no reenviar','esperar','esperar\u00e9','esperare','pausar','hacer una pausa','respirar','tomar un momento','dejar pasar','dejar reposar','no opinar','guardar silencio','callar','no tomar partido','pensar antes','pensarlo','pensarlo mejor','con criterio','con calma','con responsabilidad','responsable','responsablemente','confirmar primero','antes de actuar','antes de compartir','antes de reaccionar','antes de responder','antes de creer','antes de opinar','hablar con la persona','ir a la fuente','acudir a','preguntar directamente'];
+  var hasDecision=decisionWords.some(function(p){return t.indexOf(p)!==-1;});
+  if(hasDecision){score++;criterios.push({icon:'\u2705',text:'<strong>Decisi\u00f3n cr\u00edtica y responsable:</strong> Planteaste una decisi\u00f3n concreta con pausa y criterio. As\u00ed el pensamiento cr\u00edtico te protege de la manipulaci\u00f3n, del impulso y de repetir sin revisar.'});}
+  else{criterios.push({icon:'\u26a0\ufe0f',text:'<strong>Falta decisi\u00f3n concreta:</strong> No se detect\u00f3 una decisi\u00f3n responsable antes de actuar. Recuerda: a veces decidir bien es esperar, no compartir, o preguntar directamente antes de responder.'});}
+
+  // Criterio 4: Extensión
+  if(l>=4&&l<=6){score++;criterios.push({icon:'\u2705',text:'<strong>Extensi\u00f3n adecuada (4\u20136 l\u00edneas):</strong> Tu respuesta tiene la extensi\u00f3n pedida. Claridad sin exceso.'});}
+  else if(l<4){criterios.push({icon:'\u26a0\ufe0f',text:'<strong>Respuesta corta:</strong> Menos de 4 l\u00edneas. Desarrolla los tres elementos: impulso, verificaciones que har\u00edas y decisi\u00f3n responsable.'});}
+  else{criterios.push({icon:'\u26a0\ufe0f',text:'<strong>Respuesta muy larga:</strong> M\u00e1s de 6 l\u00edneas. El pensamiento cr\u00edtico tambi\u00e9n se nota en la claridad. S\u00e9 m\u00e1s directo.'});}
+
+  // Criterio 5: Integración de los tres elementos
+  var hasIntegracion=(hasImpulso&&hasVerificar&&hasDecision);
+  if(hasIntegracion&&w>=25){score++;criterios.push({icon:'\u2705',text:'<strong>Respuesta integrada:</strong> Distingues con claridad impulso y criterio, propones verificaciones \u00fatiles y decides con responsabilidad. As\u00ed se vive con pensamiento cr\u00edtico: mirar mejor, no reaccionar m\u00e1s r\u00e1pido.'});}
+  else if(hasIntegracion){criterios.push({icon:'\u26a0\ufe0f',text:'<strong>Falta profundidad:</strong> Mencionaste los tres elementos pero de forma breve. Desarrolla un poco m\u00e1s cada uno.'});}
+  else{criterios.push({icon:'\u26a0\ufe0f',text:'<strong>Respuesta incompleta:</strong> Falta alguno de los tres elementos. Revisa: impulso + verificaciones concretas + decisi\u00f3n responsable.'});}
+
+  // Penalizar cinismo/desconfianza total o reacción sin pausa
+  var cinismoWords=['no confiar en nadie','desconfiar de todo','todo es mentira','todos mienten','nadie dice la verdad','no creer nada','pelear con','discutir con'];
+  var reaccionWords=['respondo de una','comparto de una','lo reenv\u00edo','lo reenvio','le contesto ya','le escribo ya','explot','le digo todo','me desahogo','lo subo','lo publico','me vengo','responder sin pensar'];
+  var hasCinismo=cinismoWords.some(function(p){return t.indexOf(p)!==-1;});
+  var hasReaccion=reaccionWords.some(function(p){return t.indexOf(p)!==-1;})&&!hasDecision;
+  if(hasCinismo){score=Math.max(score-1,0);criterios.push({icon:'\ud83d\udd04',text:'<strong>Ojo con el cinismo:</strong> Pensar cr\u00edticamente no es desconfiar de todo ni pelear con todo. Es mirar mejor y verificar con calma, no cerrarse a todo.'});}
+  if(hasReaccion){score=Math.max(score-1,0);criterios.push({icon:'\ud83d\udd04',text:'<strong>Ojo con la reacci\u00f3n r\u00e1pida:</strong> Se detect\u00f3 tendencia a responder o compartir sin pausa. Recuerda: a veces no necesitas m\u00e1s informaci\u00f3n; necesitas m\u00e1s pausa.'});}
+
+  _puntajeGlobal=score;
+  var niveles=['Sin respuesta v\u00e1lida','Se queda en reacci\u00f3n o juicio r\u00e1pido','Necesita mejorar','En proceso','Muy bien logrado','Excelente \u2014 Pensamiento cr\u00edtico aplicado'];
+  var colores=['var(--gris)','var(--rojo)','var(--naranja)','var(--dorado)','var(--verde)','var(--azul)'];
+  _nivelGlobal=niveles[score];
+
+  document.getElementById('resCircle').textContent=score+'/5';
+  document.getElementById('resCircle').style.background=colores[score];
+  document.getElementById('resNivel').textContent=_nivelGlobal;
+
+  var html='';
+  criterios.forEach(function(c){html+='<div class="res-criterio"><div class="res-criterio-icon">'+c.icon+'</div><div class="res-criterio-text">'+c.text+'</div></div>';});
+  document.getElementById('resCriterios').innerHTML=html;
+
+  var msgs=[
+    'No se detect\u00f3 una respuesta v\u00e1lida. Escribe tu respuesta aplicando los tres elementos.',
+    'Tu respuesta se queda en reacci\u00f3n, juicio o opini\u00f3n r\u00e1pida. Pensar cr\u00edticamente no es reaccionar m\u00e1s r\u00e1pido; es mirar mejor antes de concluir.',
+    'Reconoces la necesidad de pensar mejor, pero falta aterrizar verificaciones claras. Usa MPVD: Mira, Pregunta, Verifica, Decide.',
+    'Buen esfuerzo. Tu intenci\u00f3n es correcta, pero la respuesta necesita m\u00e1s concreci\u00f3n en alg\u00fan elemento. \u00a1Puedes mejorarlo!',
+    'Muy bien. Tu respuesta distingue impulso de criterio. Peque\u00f1os ajustes te llevar\u00edan al nivel excelente.',
+    '\u00a1Excelente! Distingues con claridad impulso y criterio, propones preguntas \u00fatiles y decides con responsabilidad. As\u00ed el pensamiento cr\u00edtico te vuelve m\u00e1s libre, no m\u00e1s fr\u00edo.'
+  ];
+  document.getElementById('resMsg').textContent=msgs[score];
+
+  document.getElementById('resultado').classList.add('show');
+  document.getElementById('resultado').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function limpiar(){
+  if(!confirm('\u00bfDeseas limpiar tu respuesta y el resultado?'))return;
+  document.getElementById('respuesta').value='';
+  document.getElementById('wNum').textContent='0';
+  document.getElementById('lNum').textContent='0';
+  document.getElementById('cntW').className='cnt';
+  document.getElementById('cntL').className='cnt';
+  document.getElementById('resultado').classList.remove('show');
+  document.getElementById('btnEval').disabled=true;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function descargarCert(){
+  var nombre=prompt('Escribe tu nombre completo para el certificado:');
+  if(!nombre||!nombre.trim())return;
+  nombre=nombre.trim();
+
+  var btn=document.getElementById('btnCert');
+  btn.disabled=true; btn.textContent='Generando certificado\u2026';
+
+  document.getElementById('certNombre').textContent=nombre;
+  document.getElementById('certScore').textContent=_puntajeGlobal+'/5';
+  document.getElementById('certNivel').textContent=_nivelGlobal;
+  var fecha=new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('certFecha').textContent='Completado el '+fecha;
+
+  var iniciales=nombre.split(/\s+/).map(function(p){return p.charAt(0);}).join('').substring(0,3).toUpperCase();
+  if(iniciales.length<3){iniciales=nombre.substring(0,3).toUpperCase();}
+  var code='ESC-L1C8-'+iniciales+new Date().toISOString().slice(5,7)+new Date().toISOString().slice(8,10)+'-'+_puntajeGlobal;
+  document.getElementById('certCodigo').textContent=code;
+
+  var cert=document.getElementById('certCaptura');
+  var prev={position:cert.style.position,top:cert.style.top,left:cert.style.left,visibility:cert.style.visibility,zIndex:cert.style.zIndex,pointerEvents:cert.style.pointerEvents};
+  cert.style.position='fixed';cert.style.top='0';cert.style.left='0';
+  cert.style.visibility='visible';cert.style.zIndex='-9999';cert.style.pointerEvents='none';
+
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    html2canvas(cert,{scale:2,useCORS:true,allowTaint:false,backgroundColor:'#ffffff',width:1000,windowWidth:1000,logging:false}).then(function(canvas){
+      cert.style.position=prev.position;cert.style.top=prev.top;cert.style.left=prev.left;
+      cert.style.visibility=prev.visibility;cert.style.zIndex=prev.zIndex;cert.style.pointerEvents=prev.pointerEvents;
+      var link=document.createElement('a');
+      link.download='Certificado_Clase8_'+nombre.replace(/\s+/g,'_')+'.png';
+      link.href=canvas.toDataURL('image/png');
+      document.body.appendChild(link);link.click();document.body.removeChild(link);
+      btn.disabled=false;btn.innerHTML='\ud83c\udf93 Descargar mi certificado';
+    }).catch(function(err){
+      cert.style.position=prev.position;cert.style.top=prev.top;cert.style.left=prev.left;
+      cert.style.visibility=prev.visibility;cert.style.zIndex=prev.zIndex;cert.style.pointerEvents=prev.pointerEvents;
+      btn.disabled=false;btn.textContent='Error \u2014 intenta de nuevo';
+      console.error('html2canvas error:',err);
+    });
+  });});
+}
+</script>
+</body>
+</html>
